@@ -1,0 +1,118 @@
+#VRML_SIM R2025a utf8
+
+WorldInfo {
+  title "CoVe 3.0 sensor fusion on a turn"
+  coordinateSystem "ENU"
+  basicTimeStep 32
+}
+Viewpoint {
+  position 0.30 0.28 2.10
+  orientation 0 0 1 0
+}
+Background {
+  skyColor [ 0.16 0.19 0.24 ]
+}
+DirectionalLight {
+  direction -0.35 0.15 -1
+  intensity 0.9
+  ambientIntensity 0.65
+}
+Transform {
+  translation 0.35 0.3 -0.022
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.17 0.20 0.25 roughness 1 metalness 0 }
+      geometry Box { size 2.5 2.1 0.04 }
+    }
+  ]
+}
+Shape {
+  appearance Appearance {
+    material Material { emissiveColor 0.49 0.54 0.61 }
+  }
+  geometry IndexedLineSet {
+    coord Coordinate {
+      point [
+        -0.52 0 0.002, 0.38 0 0.002, 0.463 0.007 0.002, 0.544 0.029 0.002,
+        0.62 0.064 0.002, 0.689 0.112 0.002, 0.748 0.171 0.002, 0.796 0.24 0.002,
+        0.815 0.277 0.002, 1.10 0.89 0.002
+      ]
+    }
+    coordIndex [ 0 1 2 3 4 5 6 7 8 9 -1 ]
+  }
+}
+DEF LEADER Solid {
+  children [
+    Transform {
+      translation 0 0 0.053
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.10 0.50 0.78 roughness 0.7 metalness 0 }
+          geometry Box { size 0.124 0.100 0.088 }
+        }
+      ]
+    }
+    Transform {
+      translation -0.063 0 0.072
+      children [
+        Shape {
+          appearance DEF MARKER_MATERIAL PBRAppearance {
+            baseColor 1 0.04 0.67
+            emissiveColor 1 0.04 0.67
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box { size 0.004 0.052 0.040 }
+        }
+      ]
+    }
+  ]
+  name "leader"
+}
+Robot {
+  translation -0.332 0 0
+  children [
+    Transform {
+      translation 0 0 0.051
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.16 0.73 0.53 roughness 0.7 metalness 0 }
+          geometry Box { size 0.124 0.100 0.084 }
+        }
+      ]
+    }
+    Camera {
+      translation 0.067 0 0.071
+      name "leader camera"
+      width 128
+      height 80
+      fieldOfView 1.5707963268
+      near 0.01
+      far 1.0
+    }
+    RangeFinder {
+      translation 0.067 0 0.069
+      name "tof grid"
+      width 8
+      height 8
+      projection "planar"
+      fieldOfView 1.0471975512
+      near 0.01
+      minRange 0.035
+      maxRange 0.72
+    }
+  ]
+  name "follower"
+  controller "cove_follow"
+  supervisor TRUE
+}
+DEF DISTRACTOR Solid {
+  translation 0.44 -0.13 0.059
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.81 0.52 0.26 roughness 0.8 metalness 0 }
+      geometry Box { size 0.075 0.06 0.118 }
+    }
+  ]
+  name "side obstacle"
+}
